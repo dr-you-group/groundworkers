@@ -17,6 +17,7 @@ _design/
 settings.json
 *.local.yaml
 *.local.toml
+/config/groundworkers.youlab.toml
 site/
 _knowledge/
 data/

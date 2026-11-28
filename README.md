@@ -1,5 +1,7 @@
 # groundworkers
 
+For instructions on running Groundworkers in YouLab and connecting an agent via MCP, see the [YouLab deployment and MCP connection guide (Korean)](youlab.md).
+
 Groundworkers is the reusable, read-only capability layer for OMOP vocabulary lookup, concept mapping, source planning, and related analysis. It combines deterministic services with optional embeddings and model-assisted operations.
 
 It does not own patient-level writes, session state, or job lifecycle. Those concerns belong to the calling application; `groundcrew` is the usual stateful orchestrator.

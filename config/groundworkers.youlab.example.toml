@@ -1,0 +1,65 @@
+[connections.cdm_main]
+dialect = "postgresql+psycopg"
+host = "" # 유랩 서버 ip
+port = 5432
+user = "postgres"
+password = "" 
+database_name = "ohdsi"
+test_only = false
+
+[databases.cdm_db]
+kind = "cdm"
+connection = "cdm_main"
+cdm_schema = "mimiciv"
+vocab_schema = "mimiciv"
+
+[databases.groundworkers_vectors]
+kind = "generic"
+# When the CDM and vector endpoints differ, define a separate connection here.
+connection = "cdm_main"
+schema_name = "vocab_embeddings_snowflake"
+
+[vector_stores.groundworkers_embeddings]
+backend_type = "pgvector"
+database = "groundworkers_vectors"
+
+[providers.snowflake_ollama]
+provider = "ollama"
+# Groundworkers connects from Docker to Ollama on the Mac Studio host.
+base_url = "http://host.docker.internal:11434"
+
+[models.snowflake_q8]
+provider = "snowflake_ollama"
+model = "snowflake-arctic-embed2:q8"
+embeddings = true
+embedding_dim = 1024
+query_prefix = "query: "
+
+[tools.groundworkers]
+cdm_db = "cdm_db"
+app_name = "groundworkers"
+mcp_transport = "stdio"
+mcp_host = "127.0.0.1"
+mcp_port = 8000
+rest_host = "127.0.0.1"
+rest_port = 8080
+rest_base_path = "/v1"
+grounding_min_fulltext_overlap = 0.0
+grounding_max_depth = 5
+source_planning_llm_assisted_enabled = true
+semantic_projection_enabled = false
+vector_store_name = "groundworkers_embeddings"
+embedding_model_name = "snowflake_q8"
+
+[tools.omop_emb]
+cdm_db = "cdm_db"
+vector_store_name = "groundworkers_embeddings"
+embedding_model_name = "snowflake_q8"
+
+[tools.omop_alchemy]
+cdm_db = "cdm_db"
+
+[tools.omop_graph]
+cdm_db = "cdm_db"
+max_depth = 6
+max_paths = 20
