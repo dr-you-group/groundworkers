@@ -1,6 +1,6 @@
 # YouLab Groundworkers 실행 및 MCP 연결
 
-YouLab Mac Studio의 개발용 도커 컨테이너(현재 `schera-dev-hanjae`에서 실행 중)에서 Groundworkers MCP를 실행하고, 에이전트를 MCP 서버에 연결하는 안내입니다. **MCP 연결 정보만 필요하다면 [MCP 연결](#mcp-연결)로 이동하세요.**
+YouLab Mac Studio의 `hanjae` 개발 환경(`schera-dev-hanjae` 컨테이너)에서 Groundworkers MCP를 실행하고, 에이전트를 연결하는 안내입니다. **MCP 연결 정보만 필요하다면 [MCP 연결](#mcp-연결)로 이동하세요.**
 
 ## TOML 설정
 
@@ -8,26 +8,23 @@ YouLab Mac Studio의 개발용 도커 컨테이너(현재 `schera-dev-hanjae`에
 
 `config/groundworkers.youlab.toml`의 `[connections.cdm_main]`에서 `host`에 DB 서버 접속 주소를, `password`에 DB 비밀번호를 입력합니다. (**YouLab DB 서버 접속 정보는 기연우 또는 김한재에게 문의**)
 
-
-## Docker 빌드 및 실행
-
-`compose.yaml`이 있는 디렉터리에서 아래 명령을 실행합니다. Compose가 이미지를 빌드하고 백그라운드에서 서버를 시작하며, Mac Studio의 사설 주소 `10.19.10.240:8000`에 MCP 포트를 게시합니다.
+## 개발 컨테이너에서 실행
 
 ```bash
-GROUNDWORKERS_BIND=10.19.10.240 \
-  GROUNDWORKERS_UID="$(id -u)" GROUNDWORKERS_GID="$(id -g)" \
-  docker compose up -d --build
+cd ~/groundworkers
+uv venv --python 3.12 .venv
+uv sync --frozen --no-dev --extra tui --extra embedding-pgvector --extra all_source
+source .venv/bin/activate
 
-docker compose ps
-docker compose logs --tail 50 groundworkers
+nohup groundworkers \
+  --config-path config/groundworkers.youlab.toml \
+  --transport streamable-http --host 0.0.0.0 --port 8000 \
+  > groundworkers-mcp.log 2>&1 < /dev/null &
 ```
-
 
 ## MCP 연결
 
 에이전트를 실행할 컴퓨터에서 YouLab Cloudflare에 연결합니다. (Cloudflare 사용 방법은 Teams의 `schera_notes`를 확인하거나 기연우에게 문의)
-
-에이전트의 MCP 클라이언트에 아래 정보를 등록합니다.
 
 | 항목 | 설정값 |
 | --- | --- |
@@ -73,4 +70,4 @@ curl -sS http://10.19.10.240:8000/mcp \
 | --- | --- |
 | OMOP CDM 및 Vocabulary | PostgreSQL `ohdsi` DB의 `mimiciv` 스키마를 CDM과 Vocabulary에 공통으로 사용합니다. |
 | 임베딩 벡터 | PostgreSQL `ohdsi` DB의 `vocab_embeddings_snowflake` 스키마에 pgvector로 저장합니다. 모델 등록 정보는 같은 DB의 `omop_emb_registry` 스키마에 있습니다. |
-| 임베딩 모델 | YouLab Mac Studio 호스트의 Ollama에서 `snowflake-arctic-embed2:q8`을 사용합니다. Snowflake Arctic Embed L v2.0의 `Q8_0` 모델이며, 1024차원 벡터를 생성합니다. Groundworkers 컨테이너에서 사용하는 Ollama 주소는 `http://host.docker.internal:11434`입니다. |
+| 임베딩 모델 | YouLab Mac Studio 호스트의 Ollama에서 `snowflake-arctic-embed2:q8`을 사용합니다. Snowflake Arctic Embed L v2.0의 `Q8_0` 모델이며, 1024차원 벡터를 생성합니다. `hanjae` 개발 컨테이너에서 사용하는 Ollama 주소는 `http://host.docker.internal:11434`입니다. |
