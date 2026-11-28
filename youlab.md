@@ -30,14 +30,16 @@ nohup groundworkers \
 | --- | --- |
 | 서버 이름 | `groundworkers` |
 | 전송 방식 | Streamable HTTP |
-| MCP 주소 | `http://10.19.10.240:8000/mcp` |
+| MCP 주소 | `http://10.210.0.58:8000/mcp` |
+
+위 주소는 `hanjae` 개발 환경에서 실행 중인 MCP 서버의 주소입니다. 다른 환경에서 Groundworkers를 실행했다면 아래 명령의 URL을 해당 MCP 서버 주소로 바꿔 사용하세요.
 
 ### Codex CLI
 
 Cloudflare에 연결한 터미널에서 Groundworkers를 등록하고 등록된 서버 목록을 확인합니다. [Codex MCP 문서](https://developers.openai.com/codex/mcp)
 
 ```bash
-codex mcp add groundworkers --url http://10.19.10.240:8000/mcp
+codex mcp add groundworkers --url http://10.210.0.58:8000/mcp
 codex mcp list
 ```
 
@@ -46,7 +48,7 @@ codex mcp list
 아래 명령은 현재 사용자의 모든 Claude Code 프로젝트에서 Groundworkers를 사용할 수 있도록 등록합니다. [Claude Code MCP 문서](https://code.claude.com/docs/en/mcp#user-scope)
 
 ```bash
-claude mcp add --transport http --scope user groundworkers http://10.19.10.240:8000/mcp
+claude mcp add --transport http --scope user groundworkers http://10.210.0.58:8000/mcp
 claude mcp list
 ```
 
@@ -55,7 +57,7 @@ claude mcp list
 Cloudflare에 연결한 컴퓨터에서 다음 명령으로 MCP와 CDM 연결을 확인할 수 있습니다.
 
 ```bash
-curl -sS http://10.19.10.240:8000/mcp \
+curl -sS http://10.210.0.58:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"concept_get","arguments":{"concept_id":201826}}}'
