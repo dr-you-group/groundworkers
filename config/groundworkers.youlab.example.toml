@@ -11,13 +11,13 @@ test_only = false
 kind = "cdm"
 connection = "cdm_main"
 cdm_schema = "mimiciv"
-vocab_schema = "mimiciv"
+vocab_schema = "groundworkers_youlab"
 
 [databases.groundworkers_vectors]
 kind = "generic"
 # When the CDM and vector endpoints differ, define a separate connection here.
 connection = "cdm_main"
-schema_name = "vocab_embeddings_snowflake"
+schema_name = "groundworkers_youlab"
 
 [vector_stores.groundworkers_embeddings]
 backend_type = "pgvector"
