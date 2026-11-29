@@ -70,6 +70,7 @@ curl -sS http://10.210.0.58:8000/mcp \
 
 | 용도 | YouLab 설정 |
 | --- | --- |
-| OMOP CDM 및 Vocabulary | PostgreSQL `ohdsi` DB의 `mimiciv` 스키마를 CDM과 Vocabulary에 공통으로 사용합니다. |
+| OMOP CDM | PostgreSQL `ohdsi` DB의 `mimiciv` 스키마를 사용합니다. |
+| OMOP Vocabulary | PostgreSQL `ohdsi` DB의 `groundworkers_youlab` 스키마에 복사한 vocabulary 테이블을 사용합니다. |
 | 임베딩 벡터 | PostgreSQL `ohdsi` DB의 `vocab_embeddings_snowflake` 스키마에 pgvector로 저장합니다. 모델 등록 정보는 같은 DB의 `omop_emb_registry` 스키마에 있습니다. |
 | 임베딩 모델 | YouLab Mac Studio 호스트의 Ollama에서 `snowflake-arctic-embed2:q8`을 사용합니다. Snowflake Arctic Embed L v2.0의 `Q8_0` 모델이며, 1024차원 벡터를 생성합니다. `hanjae` 개발 컨테이너에서 사용하는 Ollama 주소는 `http://host.docker.internal:11434`입니다. |

@@ -17,7 +17,7 @@ vocab_schema = "groundworkers_youlab"
 kind = "generic"
 # When the CDM and vector endpoints differ, define a separate connection here.
 connection = "cdm_main"
-schema_name = "groundworkers_youlab"
+schema_name = "vocab_embeddings_snowflake"
 
 [vector_stores.groundworkers_embeddings]
 backend_type = "pgvector"
